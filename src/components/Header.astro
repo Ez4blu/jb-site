@@ -9,6 +9,8 @@ interface Props {
 }
 const { lang, altHref, current } = Astro.props;
 const t = useTranslations(lang);
+// Trang nằm ngoài /vi/ hoặc /en/ (vd: 404) thì nút ngôn ngữ hiện tại trỏ về trang chủ của ngôn ngữ đó.
+const selfHref = /^\/(vi|en)(\/|$)/.test(Astro.url.pathname) ? Astro.url.pathname : `/${lang}/`;
 
 const links = [
   { key: 'blog', href: `/${lang}/blog/`, label: t('nav.blog') },
@@ -30,8 +32,8 @@ const links = [
         ))
       }
       <div class="lang" role="group" aria-label={t('lang.label')}>
-        <a href={lang === 'vi' ? Astro.url.pathname : altHref} aria-current={lang === 'vi' ? 'true' : undefined} lang="vi">VI</a>
-        <a href={lang === 'en' ? Astro.url.pathname : altHref} aria-current={lang === 'en' ? 'true' : undefined} lang="en">EN</a>
+        <a href={lang === 'vi' ? selfHref : altHref} aria-current={lang === 'vi' ? 'true' : undefined} lang="vi">VI</a>
+        <a href={lang === 'en' ? selfHref : altHref} aria-current={lang === 'en' ? 'true' : undefined} lang="en">EN</a>
       </div>
     </nav>
   </div>
