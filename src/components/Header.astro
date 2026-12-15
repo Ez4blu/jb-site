@@ -1,0 +1,51 @@
+---
+import { site } from '../site.config';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  altHref: string;
+  current?: string;
+}
+const { lang, altHref, current } = Astro.props;
+const t = useTranslations(lang);
+
+const links = [
+  { key: 'blog', href: `/${lang}/blog/`, label: t('nav.blog') },
+  { key: 'projects', href: `/${lang}/projects/`, label: t('nav.projects') },
+  { key: 'homelab', href: `/${lang}/tags/homelab/`, label: t('nav.homelab') },
+  { key: 'about', href: `/${lang}/about/`, label: t('nav.about') },
+];
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a href={`/${lang}/`} class="logo">~/{site.handle}<span>_</span></a>
+    <nav aria-label={t('nav.label')} class="nav">
+      {
+        links.map((l) => (
+          <a href={l.href} aria-current={current === l.key ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+      <div class="lang" role="group" aria-label={t('lang.label')}>
+        <a href={lang === 'vi' ? Astro.url.pathname : altHref} aria-current={lang === 'vi' ? 'true' : undefined} lang="vi">VI</a>
+        <a href={lang === 'en' ? Astro.url.pathname : altHref} aria-current={lang === 'en' ? 'true' : undefined} lang="en">EN</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { border-bottom: 1px solid var(--line); }
+  .bar { padding-block: 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+  .logo { font-family: var(--mono); font-weight: 600; font-size: 16px; color: var(--ink); text-decoration: none; }
+  .logo span { color: var(--accent); }
+  .nav { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-size: 15px; font-weight: 500; }
+  .nav > a { color: var(--ink); text-decoration: none; }
+  .nav > a:hover, .nav > a[aria-current='page'] { color: var(--accent); }
+  .lang { display: flex; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
+  .lang a { font-family: var(--mono); font-size: 13px; padding: 6px 12px; min-height: 36px; display: inline-flex; align-items: center; color: var(--ink); text-decoration: none; }
+  .lang a[aria-current='true'] { background: var(--ink); color: #fff; }
+</style>

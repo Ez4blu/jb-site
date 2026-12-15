@@ -1,0 +1,18 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# môi trường / bí mật: KHÔNG commit
+.env
+.env.*
+
+# hệ điều hành / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json

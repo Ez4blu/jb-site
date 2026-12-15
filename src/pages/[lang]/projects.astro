@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { langs, useTranslations, type Lang } from '../../i18n/ui';
+import { getPosts, postUrl } from '../../lib/posts';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const posts = await getPosts(lang);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const postHref = (key?: string) => {
+  const p = key ? posts.find((x) => x.data.translationKey === key) : undefined;
+  return p ? postUrl(p) : undefined;
+};
+---
+
+<BaseLayout lang={lang} title={t('projects.title')} current="projects">
+  <section class="container section page-head">
+    <h1>{t('projects.title')}</h1>
+  </section>
+  <section class="container section">
+    <div class="projects">
+      {projects.map((p) => <ProjectCard project={p} lang={lang} postHref={postHref(p.data.postKey)} />)}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head { padding-block: 56px 0; }
+  h1 { margin: 0; font-size: 44px; }
+  .projects { display: flex; flex-wrap: wrap; gap: 24px; }
+</style>

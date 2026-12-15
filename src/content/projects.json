@@ -1,0 +1,25 @@
+[
+  {
+    "id": "website",
+    "order": 1,
+    "title": { "vi": "Chính web này", "en": "This website" },
+    "summary": {
+      "vi": "Viết bằng Astro và Markdown. Mỗi lần push, CI build, kiểm tra link chết rồi tự deploy.",
+      "en": "Built with Astro and Markdown. Every push runs CI: build, broken-link check, then auto deploy."
+    },
+    "tech": ["Astro", "GitHub Actions", "Cloudflare Pages"],
+    "repo": "https://github.com/your-github/tenban-site",
+    "postKey": "static-site-cicd"
+  },
+  {
+    "id": "homelab",
+    "order": 2,
+    "title": { "vi": "Homelab trên PC ở nhà", "en": "Home lab on a spare PC" },
+    "summary": {
+      "vi": "Proxmox chạy các VM và container. Web ra ngoài qua Cloudflare Tunnel, Uptime Kuma theo dõi.",
+      "en": "Proxmox runs the VMs and containers. Services go public via Cloudflare Tunnel, watched by Uptime Kuma."
+    },
+    "tech": ["Proxmox", "Docker", "Caddy", "Cloudflare Tunnel"],
+    "postKey": "cloudflare-tunnel"
+  }
+]

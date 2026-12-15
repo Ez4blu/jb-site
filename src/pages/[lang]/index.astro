@@ -1,0 +1,143 @@
+---
+// Trang chủ: /vi/ và /en/
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostRow from '../../components/PostRow.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { site } from '../../site.config';
+import { langs, useTranslations, type Lang, type UiKey } from '../../i18n/ui';
+import { getPosts, postUrl, tagUrl } from '../../lib/posts';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+
+const posts = await getPosts(lang);
+const latest = posts.slice(0, 3);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const postHrefByKey = (key?: string) => {
+  const post = key ? posts.find((p) => p.data.translationKey === key) : undefined;
+  return post ? postUrl(post) : undefined;
+};
+
+const topics: { key: string; name: string; text: UiKey; icon: string }[] = [
+  { key: 'network', name: 'Network', text: 'topic.network', icon: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6.5 17M12 11.5l5.5 5.5"/>' },
+  { key: 'system', name: 'System', text: 'topic.system', icon: '<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/>' },
+  { key: 'devops', name: 'DevOps', text: 'topic.devops', icon: '<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>' },
+  { key: 'helpdesk', name: 'Helpdesk', text: 'topic.helpdesk', icon: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>' },
+];
+---
+
+<BaseLayout lang={lang} current="home" description={t('hero.intro')}>
+  <section class="container hero">
+    <div class="hero-text">
+      <p class="mono whoami">$ whoami</p>
+      <h1>{t('hero.greeting')} {site.name}.</h1>
+      <p class="intro">{t('hero.intro')}</p>
+      <div class="actions">
+        <a href={`/${lang}/about/`} class="btn btn-primary">{t('hero.cv')}</a>
+        <a href={`/${lang}/blog/`} class="btn btn-outline">{t('hero.blog')}</a>
+      </div>
+    </div>
+    <div class="terminal hero-term">
+      <div class="terminal-bar">
+        <span class="terminal-dot" aria-hidden="true"></span>
+        <span class="terminal-dot" aria-hidden="true"></span>
+        <span class="terminal-dot" aria-hidden="true"></span>
+        <span class="terminal-title">bash — homelab</span>
+      </div>
+      <pre><span class="prompt">$</span> whoami
+{site.handle} · IT / Helpdesk
+<span class="prompt">$</span> cat focus.txt
+network · system · devops · helpdesk
+<span class="prompt">$</span> ls ./homelab
+proxmox/  docker/  cloudflare-tunnel/
+<span class="prompt">$</span> echo $STATUS
+learning in public since {site.since}</pre>
+    </div>
+  </section>
+
+  <section class="container section">
+    <h2 class="section-title">{t('topics.title')}</h2>
+    <div class="topics">
+      {
+        topics.map((tp) => (
+          <a href={tagUrl(lang, tp.key)} class="card topic">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={tp.icon}></svg>
+            <h3>{tp.name}</h3>
+            <p class="muted">{t(tp.text)}</p>
+            <span class="more">{t('topics.more')}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2 class="section-title">{t('posts.latest')}</h2>
+      <a href={`/${lang}/blog/`} class="plain-link" style="font-weight:600">{t('posts.all')}</a>
+    </div>
+    <div class="list">
+      {latest.length ? latest.map((post) => <PostRow post={post} lang={lang} />) : <p class="muted">{t('posts.empty')}</p>}
+    </div>
+  </section>
+
+  <section class="container section">
+    <h2 class="section-title">{t('projects.title')}</h2>
+    <div class="projects">
+      {projects.map((p) => <ProjectCard project={p} lang={lang} postHref={postHrefByKey(p.data.postKey)} />)}
+    </div>
+  </section>
+
+  <section class="container cta-wrap">
+    <div class="cta">
+      <div class="cta-text">
+        <h2>{t('cta.title')}</h2>
+        <p>{t('cta.text')}</p>
+      </div>
+      <div class="cta-actions">
+        <a href={`/cv/cv-${lang}.pdf`} class="btn cta-primary">{t('cta.cv')}</a>
+        <a href={`mailto:${site.email}`} class="btn cta-outline">Email</a>
+        <a href={site.github} class="btn cta-outline">GitHub</a>
+        <a href={site.linkedin} class="btn cta-outline">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { padding-block: 88px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .hero-text { flex: 1 1 480px; min-width: 0; }
+  .hero-term { flex: 1 1 420px; min-width: 0; }
+  .whoami { margin: 0 0 16px; font-size: 14px; color: var(--accent); }
+  h1 { margin: 0 0 20px; font-size: clamp(38px, 6vw, 56px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; }
+  .intro { margin: 0 0 32px; font-size: 19px; color: var(--muted); max-width: 540px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .topics { display: flex; flex-wrap: wrap; gap: 16px; }
+  .topic { flex: 1 1 220px; min-width: 0; padding: 24px; color: var(--ink); text-decoration: none; }
+  .topic svg { color: var(--accent); }
+  .topic:hover { border-color: var(--accent); }
+  .topic h3 { margin: 14px 0 6px; font-family: var(--sans); font-size: 18px; font-weight: 600; }
+  .topic p { margin: 0 0 14px; font-size: 15px; }
+  .more { font-size: 14px; font-weight: 600; color: var(--accent); }
+
+  .list { border-top: 1px solid var(--line); }
+  .projects { display: flex; flex-wrap: wrap; gap: 24px; }
+
+  .cta-wrap { padding-bottom: 48px; }
+  .cta { background: var(--term); color: #e8ecef; border-radius: 18px; padding: 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; }
+  @media (max-width: 640px) { .cta { padding: 28px; } }
+  .cta-text { flex: 1 1 420px; min-width: 0; }
+  .cta h2 { margin: 0 0 10px; font-size: 30px; font-weight: 600; }
+  .cta p { margin: 0; color: #b5bdc6; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cta-primary { background: var(--term-accent); color: #0b1f1c; }
+  .cta-primary:hover { background: #99f6e4; color: #0b1f1c; }
+  .cta-outline { border: 1px solid #3a414a; color: #e8ecef; }
+  .cta-outline:hover { border-color: #e8ecef; color: #fff; }
+</style>

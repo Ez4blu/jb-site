@@ -1,0 +1,75 @@
+---
+// Trang About + CV. Sửa nội dung trực tiếp trong hai khối vi / en bên dưới.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../site.config';
+import { langs, useTranslations, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={t('about.title')} current="about">
+  <section class="container section page-head">
+    <h1>{t('about.title')}</h1>
+  </section>
+  <section class="container section">
+    <div class="prose">
+      {
+        lang === 'vi' ? (
+          <>
+            <p>[2–3 câu giới thiệu: bạn đang làm gì, mạnh ở đâu, đang hướng tới vị trí nào.]</p>
+            <h2>Kinh nghiệm</h2>
+            <ul>
+              <li>[Năm – nay] · [Chức danh] · [Loại công ty, vd: công ty ~80 người]: [việc chính, kết quả đo được]</li>
+            </ul>
+            <h2>Kỹ năng</h2>
+            <ul>
+              <li><strong>Network:</strong> [vd: VLAN, VPN WireGuard, firewall MikroTik]</li>
+              <li><strong>System:</strong> [vd: Ubuntu Server, Windows Server, ESXi, NAS]</li>
+              <li><strong>DevOps:</strong> [vd: Git, Docker, GitHub Actions]</li>
+              <li><strong>Helpdesk:</strong> [vd: ticketing, onboarding user, viết hướng dẫn]</li>
+            </ul>
+            <h2>Chứng chỉ &amp; đang học</h2>
+            <ul>
+              <li>[Tên chứng chỉ, năm] hoặc [Đang học: ...]</li>
+            </ul>
+          </>
+        ) : (
+          <>
+            <p>[2–3 sentences: what you do now, what you are good at, the role you are aiming for.]</p>
+            <h2>Experience</h2>
+            <ul>
+              <li>[Year – present] · [Title] · [Company type, e.g. ~80-person company]: [main duties, measurable results]</li>
+            </ul>
+            <h2>Skills</h2>
+            <ul>
+              <li><strong>Network:</strong> [e.g. VLAN, WireGuard VPN, MikroTik firewall]</li>
+              <li><strong>System:</strong> [e.g. Ubuntu Server, Windows Server, ESXi, NAS]</li>
+              <li><strong>DevOps:</strong> [e.g. Git, Docker, GitHub Actions]</li>
+              <li><strong>Helpdesk:</strong> [e.g. ticketing, user onboarding, writing how-tos]</li>
+            </ul>
+            <h2>Certifications &amp; learning</h2>
+            <ul>
+              <li>[Certificate, year] or [Currently learning: ...]</li>
+            </ul>
+          </>
+        )
+      }
+      <p class="actions">
+        <a href={`/cv/cv-${lang}.pdf`} class="btn btn-primary">{t('cta.cv')}</a>
+        <a href={`mailto:${site.email}`} class="btn btn-outline">Email</a>
+        <a href={site.linkedin} class="btn btn-outline">LinkedIn</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head { padding-block: 56px 0; }
+  h1 { margin: 0; font-size: 44px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+</style>

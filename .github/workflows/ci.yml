@@ -1,0 +1,47 @@
+# CI: chạy mỗi khi push lên main hoặc mở Pull Request.
+# Việc deploy do Cloudflare Pages tự làm (kết nối thẳng với repo GitHub),
+# còn workflow này chặn lỗi trước: Markdown sai chuẩn, build hỏng, link chết.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint Markdown
+        run: npm run lint:md
+
+      - name: Build site
+        run: npm run build
+
+      - name: Check internal links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # --offline: chỉ kiểm tra link nội bộ trong dist/, không gọi ra Internet.
+          # Bỏ dòng --exclude cv khi bạn đã đặt cv-vi.pdf và cv-en.pdf vào public/cv/.
+          args: >-
+            --offline
+            --no-progress
+            --root-dir ${{ github.workspace }}/dist
+            --exclude 'cv-(vi|en)\.pdf'
+            'dist/**/*.html'
+          fail: true

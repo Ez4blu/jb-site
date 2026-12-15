@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  lang: Lang;
+  postHref?: string;
+}
+const { project, lang, postHref } = Astro.props;
+const t = useTranslations(lang);
+const p = project.data;
+---
+
+<article class="card project">
+  {
+    p.image ? (
+      <img src={p.image} alt={p.title[lang]} loading="lazy" class="media" />
+    ) : (
+      <div class="media placeholder">{lang === 'vi' ? 'Sơ đồ: thêm ảnh vào public/images/' : 'Diagram: add an image to public/images/'}</div>
+    )
+  }
+  <div class="body">
+    <h3>{p.title[lang]}</h3>
+    <p class="muted">{p.summary[lang]}</p>
+    <div class="chips">{p.tech.map((x) => <span class="chip">{x}</span>)}</div>
+    <div class="links">
+      {p.repo && <a href={p.repo} class="plain-link">{t('projects.repo')}</a>}
+      {postHref && <a href={postHref} class="plain-link">{t('projects.post')}</a>}
+    </div>
+  </div>
+</article>
+
+<style>
+  .project { flex: 1 1 420px; min-width: 0; overflow: hidden; }
+  .media { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--line); }
+  .placeholder { background: #eceee9; display: flex; align-items: center; justify-content: center; color: var(--subtle); font-size: 14px; padding: 16px; text-align: center; }
+  .body { padding: 24px; }
+  h3 { margin: 0 0 8px; font-family: var(--sans); font-size: 20px; font-weight: 600; }
+  p { margin: 0 0 16px; font-size: 15px; }
+  .chips { margin-bottom: 18px; }
+  .links { display: flex; gap: 20px; font-size: 15px; font-weight: 600; }
+</style>

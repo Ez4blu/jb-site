@@ -1,0 +1,15 @@
+---
+import { site } from '../site.config';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const year = new Date().getFullYear();
+---
+
+<footer class="container footer">
+  © {year} {site.name} · Built with Astro · Deployed by GitHub Actions → Cloudflare Pages
+</footer>
+
+<style>
+  .footer { padding-block: 8px 40px; font-family: var(--mono); font-size: 13px; color: var(--subtle); }
+</style>
