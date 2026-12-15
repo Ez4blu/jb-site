@@ -5,7 +5,7 @@ export const site = {
   handle: 'JB', // hiện ở logo: ~/[tenban]_
   since: '2026', // năm bắt đầu "learning in public"
   email: 'vvtoan089@gmail.com',
-  github: 'https://github.com/[tenban]',
-  linkedin: 'https://www.linkedin.com/in/[tenban]',
+  github: 'https://github.com/Ez4blu',
+  linkedin: 'https://www.linkedin.com/in/[later]',
   repo: 'https://github.com/Ez4blu/jb-site', // dùng cho link "Sửa bài này trên GitHub"
 };

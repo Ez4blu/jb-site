@@ -1,5 +1,5 @@
 ---
-// Trang About + CV. Sửa nội dung trực tiếp trong hai khối vi / en bên dưới.
+// Trang About. Sửa nội dung trực tiếp trong hai khối vi / en bên dưới.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../site.config';
 import { langs, useTranslations, type Lang } from '../../i18n/ui';
@@ -14,6 +14,7 @@ const t = useTranslations(lang);
 
 <BaseLayout lang={lang} title={t('about.title')} current="about">
   <section class="container section page-head">
+    <p class="mono role">$ whoami → IT DevOps aka Support</p>
     <h1>{t('about.title')}</h1>
   </section>
   <section class="container section">
@@ -21,48 +22,74 @@ const t = useTranslations(lang);
       {
         lang === 'vi' ? (
           <>
-            <p>[2–3 câu giới thiệu: bạn đang làm gì, mạnh ở đâu, đang hướng tới vị trí nào.]</p>
-            <h2>Kinh nghiệm</h2>
+            <p>
+              Mình là <strong>IT DevOps aka Support</strong>: sáng gỡ lỗi máy in, chiều viết pipeline, tối dựng homelab.
+              Mình làm việc trong một công ty quy mô vừa, có nhiều chi nhánh, lo cho máy móc, mạng và dịch vụ nội bộ chạy ổn,
+              đồng thời tự động hóa dần những việc lặp đi lặp lại.
+            </p>
+            <p>Blog này là nơi mình ghi lại những gì đã làm, đã sai và đã học được.</p>
+
+            <h2>Kỹ năng <span class="badge">updating</span></h2>
             <ul>
-              <li>[Năm – nay] · [Chức danh] · [Loại công ty, vd: công ty ~80 người]: [việc chính, kết quả đo được]</li>
+              <li><strong>Network:</strong> VLAN, VPN, firewall, Wi‑Fi doanh nghiệp, xử lý sự cố kết nối.</li>
+              <li><strong>System:</strong> Linux, Windows Server, ảo hóa, NAS, backup và giám sát.</li>
+              <li><strong>DevOps:</strong> Git, Docker, CI/CD, scripting và tự động hóa.</li>
+              <li><strong>Helpdesk:</strong> hỗ trợ user Windows/macOS, ticketing, onboarding, viết hướng dẫn.</li>
             </ul>
-            <h2>Kỹ năng</h2>
+            <p>Danh sách này luôn được cập nhật. Thứ gì mới học, mình làm lại trong homelab rồi viết thành bài trên blog.</p>
+
+            <h2>Cách mình làm việc</h2>
             <ul>
-              <li><strong>Network:</strong> [vd: VLAN, VPN WireGuard, firewall MikroTik]</li>
-              <li><strong>System:</strong> [vd: Ubuntu Server, Windows Server, ESXi, NAS]</li>
-              <li><strong>DevOps:</strong> [vd: Git, Docker, GitHub Actions]</li>
-              <li><strong>Helpdesk:</strong> [vd: ticketing, onboarding user, viết hướng dẫn]</li>
+              <li>Tìm nguyên nhân bằng log và số liệu trước khi đổi cấu hình.</li>
+              <li>Thay đổi nào cũng có kế hoạch, có cách rollback, có ghi chép.</li>
+              <li>Việc gì làm tay quá hai lần thì viết script.</li>
+              <li>Viết hướng dẫn sao cho người không chuyên đọc cũng làm theo được.</li>
             </ul>
-            <h2>Chứng chỉ &amp; đang học</h2>
-            <ul>
-              <li>[Tên chứng chỉ, năm] hoặc [Đang học: ...]</li>
-            </ul>
+
+            <h2>Kết nối</h2>
+            <p>
+              Mình luôn vui khi được trao đổi với người cùng làm hoặc cùng học IT. Có câu hỏi về một bài viết, hay muốn
+              chia sẻ cách bạn làm, cứ nhắn mình qua email hoặc LinkedIn.
+            </p>
           </>
         ) : (
           <>
-            <p>[2–3 sentences: what you do now, what you are good at, the role you are aiming for.]</p>
-            <h2>Experience</h2>
+            <p>
+              I'm an <strong>IT DevOps aka Support</strong> person: fixing printers in the morning, writing pipelines in the
+              afternoon, building my home lab at night. I work at a mid-sized, multi-site company, keeping devices, network
+              and internal services running, and automating the repetitive work along the way.
+            </p>
+            <p>This blog is where I write down what I built, what broke and what I learned.</p>
+
+            <h2>Skills <span class="badge">updating</span></h2>
             <ul>
-              <li>[Year – present] · [Title] · [Company type, e.g. ~80-person company]: [main duties, measurable results]</li>
+              <li><strong>Network:</strong> VLANs, VPN, firewalls, business Wi‑Fi, connectivity troubleshooting.</li>
+              <li><strong>System:</strong> Linux, Windows Server, virtualization, NAS, backup and monitoring.</li>
+              <li><strong>DevOps:</strong> Git, Docker, CI/CD, scripting and automation.</li>
+              <li><strong>Helpdesk:</strong> Windows/macOS user support, ticketing, onboarding, how-to guides.</li>
             </ul>
-            <h2>Skills</h2>
+            <p>This list keeps growing. Anything new gets rebuilt in my home lab first, then written up here.</p>
+
+            <h2>How I work</h2>
             <ul>
-              <li><strong>Network:</strong> [e.g. VLAN, WireGuard VPN, MikroTik firewall]</li>
-              <li><strong>System:</strong> [e.g. Ubuntu Server, Windows Server, ESXi, NAS]</li>
-              <li><strong>DevOps:</strong> [e.g. Git, Docker, GitHub Actions]</li>
-              <li><strong>Helpdesk:</strong> [e.g. ticketing, user onboarding, writing how-tos]</li>
+              <li>Find the cause from logs and data before changing any configuration.</li>
+              <li>Every change has a plan, a rollback path and notes.</li>
+              <li>If I do it by hand twice, I script it.</li>
+              <li>Write guides that non-technical people can actually follow.</li>
             </ul>
-            <h2>Certifications &amp; learning</h2>
-            <ul>
-              <li>[Certificate, year] or [Currently learning: ...]</li>
-            </ul>
+
+            <h2>Get in touch</h2>
+            <p>
+              I'm always happy to talk with people working in or learning IT. Questions about a post, or a better way to
+              do something? Reach me by email or LinkedIn.
+            </p>
           </>
         )
       }
       <p class="actions">
-        <a href={`/cv/cv-${lang}.pdf`} class="btn btn-primary">{t('cta.cv')}</a>
-        <a href={`mailto:${site.email}`} class="btn btn-outline">Email</a>
+        <a href={`mailto:${site.email}`} class="btn btn-primary">Email</a>
         <a href={site.linkedin} class="btn btn-outline">LinkedIn</a>
+        <a href={site.github} class="btn btn-outline">GitHub</a>
       </p>
     </div>
   </section>
@@ -70,6 +97,20 @@ const t = useTranslations(lang);
 
 <style>
   .page-head { padding-block: 56px 0; }
+  .role { margin: 0 0 12px; font-size: 14px; color: var(--accent); }
   h1 { margin: 0; font-size: 44px; }
+  .badge {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 </style>
