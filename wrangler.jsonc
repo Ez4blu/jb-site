@@ -1,7 +1,7 @@
 {
   "name": "jb-site",
   "compatibility_date": "2026-12-15",
-  "workers_dev": true,
+  "workers_dev": false,
   "preview_urls": true,
   "routes": [
     { "pattern": "hijb.cloud", "custom_domain": true },
