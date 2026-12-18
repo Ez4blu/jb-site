@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "lint:md": "markdownlint-cli2 \"src/content/**/*.md\" \"README.md\""
+    "lint:md": "markdownlint-cli2 \"src/content/**/*.md\" \"README.md\"",
+    "lint:md:fix": "markdownlint-cli2 --fix \"src/content/**/*.md\" \"README.md\""
   },
   "dependencies": {
     "astro": "^5.0.0"
