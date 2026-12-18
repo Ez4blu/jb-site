@@ -1,9 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// Đổi "site" thành domain thật của bạn khi đã mua domain.
 export default defineConfig({
-  site: 'https://tenban.dev',
+  site: 'https://hijb.cloud',
   // Trang gốc "/" chuyển về bản tiếng Việt.
   redirects: {
     '/': '/vi/',
